@@ -48,14 +48,18 @@ export function clearAuthCookie(req, res) {
   });
 }
 
-function isSafeOriginOrCustomHeader(req) {
-  if (req.headers['x-requested-with']) return true;
+function isTrustedOrigin(req) {
   const origin = req.headers.origin;
-  if (!origin) return true;
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
-  if (!host) return false;
+  if (!origin) return false;
+
   try {
-    return new URL(origin).host === host;
+    const parsedOrigin = new URL(origin);
+    if (!['http:', 'https:'].includes(parsedOrigin.protocol) || parsedOrigin.origin !== origin) {
+      return false;
+    }
+
+    const requestOrigin = `${req.protocol}://${req.get('host')}`;
+    return parsedOrigin.origin === requestOrigin || env.corsOrigins.includes(parsedOrigin.origin);
   } catch {
     return false;
   }
@@ -80,7 +84,7 @@ export async function requireAuth(req, _res, next) {
 
     // CSRF protection for cookie-authenticated state-changing requests
     if (usedCookie && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
-      if (!isSafeOriginOrCustomHeader(req)) {
+      if (!isTrustedOrigin(req)) {
         throw new AppError('Cross-origin request rejected.', 403);
       }
     }

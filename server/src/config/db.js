@@ -268,7 +268,9 @@ const mongoRepos = {
 };
 
 export function getRepos() {
-  return dbState.mode === 'mongodb' ? mongoRepos : memRepos;
+  if (dbState.mode === 'mongodb') return mongoRepos;
+  if (dbState.mode === 'ephemeral-memory') return memRepos;
+  throw new Error('Database is unavailable; repository operations are disabled.');
 }
 
 export function getDatabaseStatus() {
@@ -279,10 +281,14 @@ export async function connectDatabase() {
   if (!env.mongodbUri) {
     dbState = {
       connected: false,
-      mode: 'ephemeral-memory',
+      mode: env.nodeEnv === 'production' ? 'unavailable' : 'ephemeral-memory',
       configured: false,
-      lastError: null,
+      lastError:
+        env.nodeEnv === 'production' ? 'MONGODB_URI is required in production.' : null,
     };
+    if (env.nodeEnv === 'production') {
+      throw new Error('MONGODB_URI is required in production.');
+    }
     return dbState;
   }
 
@@ -300,7 +306,7 @@ export async function connectDatabase() {
   } catch (error) {
     dbState = {
       connected: false,
-      mode: 'ephemeral-memory',
+      mode: env.nodeEnv === 'production' ? 'unavailable' : 'ephemeral-memory',
       configured: true,
       lastError: error instanceof Error ? error.message : 'MongoDB connection failed',
     };

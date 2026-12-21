@@ -17,6 +17,9 @@ async function bootstrap() {
       );
     }
   } catch (err) {
+    if (env.nodeEnv === 'production') {
+      throw err;
+    }
     console.warn(
       '[Dependency Radar] Could not connect to MONGODB_URI — falling back to ephemeral server-side store:',
       err instanceof Error ? err.message : err
@@ -51,4 +54,10 @@ async function bootstrap() {
   });
 }
 
-bootstrap();
+bootstrap().catch((err) => {
+  console.error(
+    '[Dependency Radar] Startup failed:',
+    err instanceof Error ? err.message : err
+  );
+  process.exitCode = 1;
+});
