@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-radar-bg: #0b1020;
+  --color-radar-sidebar: #10182a;
+  --color-radar-card: #151f33;
+  --color-radar-card-hover: #1a263e;
+  --color-radar-border: #23304a;
+  --color-radar-border-subtle: #1b273e;
+  --color-radar-accent: #22d3c5;
+  --color-radar-secondary: #60a5fa;
+  --color-radar-healthy: #22c55e;
+  --color-radar-warning: #f59e0b;
+  --color-radar-critical: #ef4444;
+  --color-radar-text: #f8fafc;
+  --color-radar-muted: #94a3b8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0b1020;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1020;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #23304a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334569;
+  }
+}
+
+/* React Flow dark theme adjustments */
+.react-flow__controls {
+  background: #10182a !important;
+  border: 1px solid #23304a !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: #10182a !important;
+  border-bottom: 1px solid #23304a !important;
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1a263e !important;
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__minimap {
+  background: #10182a !important;
+  border: 1px solid #23304a !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: 10px !important;
+}
+.react-flow__attribution a {
+  color: #64748b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dependency Radar",
+  "description": "Organizational dependency mapping, BFS failure impact simulation, explainable risk scoring, and single point of failure intelligence platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

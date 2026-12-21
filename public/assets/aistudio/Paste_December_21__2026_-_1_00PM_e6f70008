@@ -1,0 +1,1144 @@
+
+You are a senior full-stack software architect and engineer with 10+ years of experience building production-quality SaaS applications.
+
+Build a complete, functional, full-stack MERN application named:
+
+DEPENDENCY RADAR
+Organizational Dependency & Failure Impact Intelligence Platform
+
+IMPORTANT: This is a real software engineering assessment. Do not create only a static frontend, landing page, prototype, or dashboard with fake interactions. Build a working application with a properly structured React frontend, Node.js and Express backend, and MongoDB database integration.
+
+==================================================
+1. PRODUCT VISION
+==================================================
+
+Dependency Radar helps software development teams understand their technology infrastructure and the relationships between its components.
+
+Organizations depend on interconnected:
+- Applications
+- Microservices
+- REST APIs
+- Databases
+- Cloud infrastructure
+- Third-party services
+- External providers
+- Internal systems
+
+When one component becomes unavailable, other components may also become affected.
+
+Dependency Radar should allow users to:
+1. Register and manage their workspace.
+2. Add and manage infrastructure components.
+3. Define relationships between components.
+4. Visualize the complete dependency network.
+5. Simulate component failures.
+6. Identify potentially affected components.
+7. Detect single points of failure.
+8. Calculate and explain component risk.
+9. Create mitigation tasks.
+10. Monitor the overall dependency health of their infrastructure.
+
+The product should feel like a serious B2B SaaS application used by software engineering and DevOps teams.
+
+Target users:
+- Small software development companies
+- Startup engineering teams
+- DevOps engineers
+- Software architects
+- Technical operations teams
+
+Do not claim that the product automatically discovers real cloud infrastructure. Users manually register their components and dependencies in this MVP.
+
+==================================================
+2. TECHNOLOGY STACK — STRICT REQUIREMENTS
+==================================================
+
+Use the MERN stack.
+
+Frontend:
+- React.js
+- Vite
+- JavaScript
+- React Router DOM
+- Tailwind CSS
+- React Flow (@xyflow/react) for dependency visualization
+- Axios for API requests
+- Recharts for analytical charts where useful
+- Lucide React for icons
+
+Backend:
+- Node.js
+- Express.js
+- JavaScript
+- REST APIs
+- Mongoose ODM
+- JWT authentication
+- bcrypt for password hashing
+- Zod or express-validator for input validation
+
+Database:
+- MongoDB
+- MongoDB Atlas compatible
+- Proper Mongoose schemas, references and indexes
+
+Testing:
+- Vitest for frontend or shared logic where appropriate
+- Jest or Node.js test runner for backend logic
+- Supertest for API testing
+
+Development:
+- Git and GitHub compatible
+- Environment variables through .env
+- npm scripts for development and production
+- Clear README documentation
+
+Do not replace MongoDB with Firebase, Supabase, localStorage, or another database.
+
+Do not replace Express with serverless-only functions.
+
+Do not use a frontend-only mock database.
+
+The application must have a real backend API and persistent MongoDB data.
+
+==================================================
+3. APPLICATION ARCHITECTURE
+==================================================
+
+Build a modular, maintainable architecture.
+
+Use this request flow:
+
+React Frontend
+      |
+      | Axios HTTP requests
+      v
+Express REST API
+      |
+      | Controllers and middleware
+      v
+Business Logic / Services
+      |
+      | Graph Engine and Risk Engine
+      v
+Mongoose Models
+      |
+      v
+MongoDB Database
+
+Responsibilities:
+
+Frontend:
+- User interface
+- Navigation
+- Forms
+- Dependency graph visualization
+- Charts and tables
+- Displaying simulation results
+- Loading, success and error states
+
+Backend:
+- Authentication and authorization
+- Input validation
+- CRUD operations
+- Dependency management
+- Graph algorithms
+- Failure simulation
+- Risk calculation
+- Mitigation management
+
+Database:
+- Persist users
+- Persist organizations
+- Persist components
+- Persist dependency relationships
+- Persist simulation history
+- Persist mitigation tasks
+
+Keep graph algorithms and risk calculations in dedicated backend service files. Do not implement the main business logic only inside React components.
+
+==================================================
+4. DESIGN SYSTEM AND VISUAL DIRECTION
+==================================================
+
+Create a premium, modern enterprise SaaS interface.
+
+Design inspiration:
+- Linear
+- Vercel
+- Datadog
+- Grafana
+- Modern infrastructure monitoring platforms
+
+Visual direction:
+- Dark navy / charcoal background
+- Slightly lighter cards and panels
+- Subtle borders
+- Teal or cyan as the primary accent
+- Orange for warnings
+- Red for critical failures
+- Green for healthy components
+- Clear typography
+- Consistent spacing
+- Professional icons
+- Restrained animations
+- Excellent visual hierarchy
+
+Suggested colors:
+- Main background: #0B1020
+- Sidebar: #10182A
+- Card background: #151F33
+- Primary accent: #22D3C5
+- Secondary accent: #60A5FA
+- Healthy: #22C55E
+- Warning: #F59E0B
+- Critical: #EF4444
+- Main text: #F8FAFC
+- Secondary text: #94A3B8
+
+Use these as starting points, not rigid limitations.
+
+The design must:
+- Be responsive on desktop, tablet and mobile.
+- Have a consistent sidebar and top navigation.
+- Use reusable components.
+- Have clear empty states.
+- Have useful confirmation dialogs.
+- Have readable charts and tables.
+- Avoid excessive gradients and decorative elements.
+- Avoid giant headings that waste dashboard space.
+
+Do not sacrifice usability for visual effects.
+
+==================================================
+5. APPLICATION PAGES AND NAVIGATION
+==================================================
+
+Create the following complete application sections.
+
+A. AUTHENTICATION
+
+Pages:
+- Login
+- Register
+- Logout
+
+Requirements:
+- Name, email and password fields.
+- Password hashing with bcrypt.
+- JWT-based authentication.
+- Protected application routes.
+- Proper validation.
+- Meaningful authentication error messages.
+- Secure token handling. Prefer secure, HTTP-only cookies when the deployment architecture supports them.
+- Never store plain-text passwords.
+- Never expose password hashes through API responses.
+
+B. OVERVIEW DASHBOARD
+
+This is the main landing page after login.
+
+Display:
+- Total components
+- Healthy components
+- Degraded components
+- Failed components
+- Total dependencies
+- Critical risks
+- Single points of failure
+- Open mitigation tasks
+
+Include:
+- Overall infrastructure health summary.
+- Component health distribution chart.
+- Risk distribution chart.
+- Recent simulations.
+- Recent activity.
+- Top critical components.
+- High-priority mitigation tasks.
+
+Dashboard numbers must come from the backend/database.
+
+Do not hardcode dashboard statistics.
+
+Provide useful empty states when the user has not created any data.
+
+C. COMPONENT INVENTORY
+
+Create a page for managing infrastructure components.
+
+Component types:
+- Application
+- Microservice
+- API
+- Database
+- Cloud Infrastructure
+- External Service
+- Message Queue
+- Storage
+- Other
+
+Each component should support:
+
+- Name
+- Unique identifier or slug
+- Description
+- Type
+- Environment (Development, Staging, Production)
+- Criticality (Low, Medium, High, Critical)
+- Current status (Healthy, Degraded, Failed, Maintenance)
+- Owner or responsible team
+- Tags
+- Created date
+- Updated date
+
+Features:
+- Add component
+- Edit component
+- View component details
+- Delete component
+- Search components
+- Filter by type, status and criticality
+- Sort by name, risk or date
+- Pagination if needed
+
+Validate all inputs on the backend.
+
+Prevent duplicate identifiers within an organization.
+
+Deleting a component must safely handle its associated dependency relationships and history. Use confirmation before destructive operations.
+
+D. DEPENDENCY MANAGEMENT
+
+Create a page for defining relationships between components.
+
+A dependency means:
+
+COMPONENT A DEPENDS ON COMPONENT B.
+
+Represent the relationship as:
+
+A → B
+
+For example:
+
+Order Service → Payment Service
+
+This means Order Service requires Payment Service.
+
+Each dependency should contain:
+- Source component
+- Target component
+- Relationship type
+- Required or optional
+- Fallback available or unavailable
+- Description
+- Created date
+
+Relationship types:
+- Requires
+- Communicates With
+- Reads From
+- Writes To
+- Hosted On
+- Integrates With
+
+Features:
+- Create dependency
+- Edit dependency
+- Remove dependency
+- Search dependencies
+- Filter by relationship type
+- View source and target components
+- Prevent duplicate relationships
+- Validate that both components exist in the same organization
+- Prevent self-dependencies
+- Detect cycles and reject invalid cycles in this MVP, with a clear explanation to the user
+
+Make the dependency direction understandable in the interface.
+
+E. INTERACTIVE DEPENDENCY GRAPH
+
+This is one of the most important features.
+
+Use React Flow (@xyflow/react).
+
+Display:
+- Infrastructure components as nodes.
+- Dependency relationships as directed edges.
+- Arrows showing dependency direction.
+- Different node styles for component types.
+- Different status indicators.
+- Criticality indicators.
+- Zoom and pan.
+- Fit-to-screen.
+- Mini-map.
+- Node selection.
+- Node details panel.
+- Search and highlight components.
+- Filters by environment, type and status.
+
+Use consistent graph semantics:
+
+If A depends on B, the edge must point from A to B.
+
+For example:
+
+Customer App → Order Service → Payment Service → Payment Gateway
+
+Selecting a node should open its details.
+
+The graph must be generated from real backend data.
+
+Provide a useful empty state and a button to add the first component.
+
+Do not create a decorative graph that is disconnected from the database.
+
+F. FAILURE SIMULATION
+
+This is the core problem-solving feature.
+
+Allow the user to select an infrastructure component and simulate its failure.
+
+Example:
+
+Selected failed component: Payment Gateway
+
+The backend should calculate which components may be affected.
+
+IMPORTANT GRAPH LOGIC:
+
+An edge A → B means A depends on B.
+
+When B fails, identify components that depend on B by traversing incoming edges in reverse dependency direction.
+
+Example:
+
+Customer App → Order Service
+Order Service → Payment Service
+Payment Service → Payment Gateway
+
+If Payment Gateway fails, the potentially affected components are:
+- Payment Service
+- Order Service
+- Customer App
+
+Implement this logic in a backend graph service using Breadth-First Search (BFS).
+
+Simulation rules:
+1. The selected component is the root failure.
+2. Traverse components that depend on the failed component.
+3. A required dependency without a fallback propagates failure.
+4. An optional dependency or a dependency with a fallback should be marked as potentially degraded rather than automatically failed.
+5. Clearly distinguish confirmed simulated failures from degraded or potentially affected components.
+6. Do not modify the actual stored health status of components during a simulation.
+7. Save simulation history in MongoDB.
+
+Display:
+- Selected failed component
+- Directly affected components
+- Indirectly affected components
+- Total potentially affected components
+- Affected dependency paths
+- Criticality of affected components
+- Simulation explanation
+- Suggested recovery priority
+
+Provide:
+- Run simulation
+- View results
+- Clear selection
+- Simulation history
+- View previous simulation
+
+Every result must be produced by the backend.
+
+G. RISK ANALYSIS
+
+Build a dedicated risk analysis page.
+
+Calculate an explainable risk score for each component.
+
+Use this project-defined formula:
+
+Risk Score =
+0.35 × Criticality
++ 0.25 × Impact
++ 0.20 × Failure Likelihood
++ 0.20 × (100 - Alternative Availability Score)
+
+All inputs are normalized to a 0–100 scale.
+
+Define:
+- Criticality: Importance of the component to business operations.
+- Impact: Estimated impact based on downstream dependency relationships.
+- Failure Likelihood: A user-configurable estimated likelihood, not a prediction from historical outage data.
+- Alternative Availability Score: How much redundancy or fallback capability exists, with higher values representing better alternatives.
+
+The formula is a transparent project-designed heuristic, not an industry-standard risk model.
+
+Document this limitation.
+
+Display:
+- Component risk score
+- Risk category
+- Risk factors
+- High-risk components
+- Critical single points of failure
+- Risk distribution chart
+- Risk ranking table
+
+Risk categories:
+- 0–24: Low
+- 25–49: Moderate
+- 50–74: High
+- 75–100: Critical
+
+Make it possible to understand why a component received a particular score.
+
+H. SINGLE POINT OF FAILURE DETECTION
+
+Identify potential single points of failure.
+
+A candidate should be flagged when:
+- It is a required dependency for one or more important components.
+- There is no configured fallback or alternative.
+- Its failure can affect other components.
+
+Use graph structure and dependency metadata.
+
+Do not simply label every highly connected node as a single point of failure.
+
+Show:
+- Component name
+- Number of dependent components
+- Affected critical services
+- Availability of alternatives
+- Reason for the warning
+- Suggested mitigation
+
+Clearly label results as potential single points of failure based on the recorded dependency model.
+
+I. MITIGATION MANAGEMENT
+
+Create a page to manage resilience improvement tasks.
+
+Users should be able to create tasks for reducing dependency risks.
+
+Fields:
+- Task title
+- Description
+- Related component
+- Priority
+- Assigned owner
+- Status
+- Due date
+- Created date
+
+Priorities:
+- Critical
+- High
+- Medium
+- Low
+
+Statuses:
+- Open
+- In Progress
+- Completed
+
+Features:
+- Create task
+- Edit task
+- Delete task
+- Change status
+- Filter by priority and status
+- View overdue tasks
+- Link tasks to risky components
+
+Suggested mitigations may include:
+- Add a fallback provider.
+- Introduce redundancy.
+- Configure a backup database.
+- Reduce unnecessary dependencies.
+- Document a recovery procedure.
+- Implement health checks.
+
+These are recommendations, not automatically executed infrastructure changes.
+
+J. SIMULATION HISTORY
+
+Create a page showing saved simulations.
+
+Display:
+- Simulation name or failed component
+- Date and time
+- Number of affected components
+- Severity summary
+- Created by
+- View detailed result
+
+Persist simulation records in MongoDB.
+
+K. REPORTS AND ANALYTICS
+
+Create a reporting page containing:
+- Total components
+- Dependency count
+- Overall risk distribution
+- Components with highest risk
+- Potential single points of failure
+- Open mitigation tasks
+- Recent failure simulation results
+
+Provide a CSV export for useful component and dependency reports.
+
+All reports must use actual application data.
+
+L. SETTINGS
+
+Include:
+- User profile
+- Organization/workspace name
+- Basic workspace settings
+- Logout
+- Application information
+
+Only implement settings that work. Do not create decorative buttons.
+
+==================================================
+6. DATABASE DESIGN
+==================================================
+
+Create appropriate Mongoose models.
+
+User:
+- name
+- email
+- passwordHash
+- organizationId
+- role
+- createdAt
+- updatedAt
+
+Organization:
+- name
+- createdAt
+- updatedAt
+
+Component:
+- name
+- slug
+- description
+- type
+- environment
+- criticality
+- failureLikelihood
+- status
+- owner
+- tags
+- organizationId
+- createdAt
+- updatedAt
+
+Dependency:
+- sourceId
+- targetId
+- relationshipType
+- required
+- fallbackAvailable
+- description
+- organizationId
+- createdAt
+- updatedAt
+
+Simulation:
+- failedComponentId
+- affectedComponents
+- degradedComponents
+- affectedPaths
+- summary
+- organizationId
+- createdBy
+- createdAt
+
+Mitigation:
+- title
+- description
+- componentId
+- priority
+- assignedTo
+- status
+- dueDate
+- organizationId
+- createdBy
+- createdAt
+- updatedAt
+
+Use Mongoose references where appropriate.
+
+Add useful indexes:
+- User email
+- Component organizationId and slug
+- Dependency organizationId, sourceId and targetId
+- Simulation organizationId and createdAt
+- Mitigation organizationId and status
+
+Ensure organization-level data isolation.
+
+Every authenticated API request must verify that the requested records belong to the user's organization.
+
+Never trust organizationId supplied by the frontend as authorization. Derive it from the authenticated user.
+
+==================================================
+7. BACKEND API DESIGN
+==================================================
+
+Create REST API routes with proper HTTP methods and status codes.
+
+Authentication:
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+GET  /api/auth/me
+
+Components:
+POST   /api/components
+GET    /api/components
+GET    /api/components/:id
+PUT    /api/components/:id
+DELETE /api/components/:id
+
+Dependencies:
+POST   /api/dependencies
+GET    /api/dependencies
+PUT    /api/dependencies/:id
+DELETE /api/dependencies/:id
+
+Graph:
+GET /api/graph
+
+Simulations:
+POST /api/simulations
+GET  /api/simulations
+GET  /api/simulations/:id
+
+Risk:
+GET /api/risks
+GET /api/risks/single-points-of-failure
+
+Mitigations:
+POST   /api/mitigations
+GET    /api/mitigations
+PUT    /api/mitigations/:id
+DELETE /api/mitigations/:id
+
+Dashboard:
+GET /api/dashboard/summary
+GET /api/dashboard/activity
+
+Reports:
+GET /api/reports/summary
+GET /api/reports/components.csv
+
+Use:
+- Correct HTTP status codes.
+- Consistent JSON response structure.
+- Centralized error-handling middleware.
+- Authentication middleware.
+- Authorization and organization isolation.
+- Request validation.
+- Safe error messages.
+- Pagination and filtering where appropriate.
+
+Do not return stack traces or secrets to the frontend in production.
+
+==================================================
+8. GRAPH ENGINE AND RISK ENGINE
+==================================================
+
+Create separate backend service modules:
+
+server/src/services/graphEngine.js
+server/src/services/riskEngine.js
+server/src/services/simulationEngine.js
+
+Graph engine responsibilities:
+- Build adjacency lists.
+- Validate dependency relationships.
+- Detect cycles.
+- Traverse the graph.
+- Calculate downstream impact.
+- Identify direct and indirect dependents.
+
+Simulation engine:
+- Perform reverse BFS from a failed dependency.
+- Track visited nodes to avoid repeated traversal.
+- Account for required and optional relationships.
+- Account for fallback availability.
+- Return affected and degraded components separately.
+- Return understandable paths explaining propagation.
+
+Risk engine:
+- Calculate criticality score.
+- Calculate impact score.
+- Use configured failure likelihood.
+- Evaluate alternative availability.
+- Calculate final risk score.
+- Classify risk.
+- Identify potential single points of failure.
+
+Keep functions testable and independent of Express controllers.
+
+Add comments explaining non-obvious algorithm decisions.
+
+==================================================
+9. VALIDATION, SECURITY AND ERROR HANDLING
+==================================================
+
+Implement:
+- Password hashing.
+- JWT authentication.
+- Protected routes.
+- Organization-level authorization.
+- Backend input validation.
+- Duplicate detection.
+- MongoDB ObjectId validation.
+- Safe deletion behavior.
+- Centralized error handling.
+- CORS configuration.
+- Environment variable validation.
+- Request body size limits.
+- Basic rate limiting for authentication endpoints.
+
+Never:
+- Hardcode database credentials.
+- Commit .env files.
+- Store plain-text passwords.
+- Trust frontend validation alone.
+- Allow users to access another organization's data.
+- Expose sensitive database errors.
+
+Use .env.example with placeholder values.
+
+==================================================
+10. USER EXPERIENCE DETAILS
+==================================================
+
+Every page must have:
+- Loading state
+- Error state
+- Empty state
+- Success feedback
+- Form validation
+- Responsive design
+
+Forms:
+- Clear labels
+- Helpful validation messages
+- Required field indicators
+- Disabled submit state while saving
+- Confirmation for destructive actions
+
+Tables:
+- Search
+- Filters
+- Sorting
+- Useful empty states
+
+Dialogs:
+- Confirm deletion
+- Explain important warnings
+- Show success and error messages
+
+Do not create buttons that do nothing.
+
+Do not use fake notifications or fake data to make the application look complete.
+
+==================================================
+11. DEMONSTRATION DATA
+==================================================
+
+Create a seed script that inserts a clearly labelled demonstration organization and realistic sample components and dependencies.
+
+Use this example infrastructure:
+
+1. Customer Web App
+2. Order Service
+3. Payment Service
+4. Payment Gateway
+5. Inventory Service
+6. Inventory Database
+7. Notification Service
+8. Email Provider
+9. Authentication Service
+10. User Database
+
+Create realistic directed dependencies.
+
+Example:
+Customer Web App → Order Service
+Order Service → Payment Service
+Payment Service → Payment Gateway
+Order Service → Inventory Service
+Inventory Service → Inventory Database
+Order Service → Notification Service
+Notification Service → Email Provider
+Customer Web App → Authentication Service
+Authentication Service → User Database
+
+Include realistic statuses, criticality and fallback settings.
+
+The seed script must be repeatable or safely prevent duplicate sample data.
+
+Make it clear that the data is demonstration data, not real production infrastructure.
+
+==================================================
+12. TESTING REQUIREMENTS
+==================================================
+
+Write tests for the important business logic.
+
+At minimum test:
+
+1. Creating a valid component.
+2. Rejecting invalid component input.
+3. Preventing duplicate component slugs.
+4. Creating a valid dependency.
+5. Rejecting a dependency with a nonexistent component.
+6. Rejecting self-dependencies.
+7. Detecting and rejecting cycles.
+8. Correct dependency direction.
+9. Correct reverse BFS failure propagation.
+10. Optional dependency degradation.
+11. Fallback dependency behavior.
+12. Risk score calculation.
+13. Single point of failure identification.
+14. Organization-level data access restrictions.
+15. API error responses.
+
+Use a test database or isolated test data.
+
+Do not claim tests passed unless they were actually executed.
+
+Document commands to run tests.
+
+==================================================
+13. PROJECT STRUCTURE
+==================================================
+
+Use a clean structure similar to:
+
+dependency-radar/
+|
+|-- client/
+|   |-- src/
+|       |-- components/
+|       |-- layouts/
+|       |-- pages/
+|       |-- features/
+|       |   |-- dashboard/
+|       |   |-- components/
+|       |   |-- dependencies/
+|       |   |-- graph/
+|       |   |-- simulations/
+|       |   |-- risks/
+|       |   |-- mitigations/
+|       |   |-- reports/
+|       |-- services/
+|       |-- hooks/
+|       |-- context/
+|       |-- utils/
+|       |-- App.jsx
+|       |-- main.jsx
+|
+|-- server/
+|   |-- src/
+|       |-- config/
+|       |-- models/
+|       |-- routes/
+|       |-- controllers/
+|       |-- middleware/
+|       |-- services/
+|       |-- validators/
+|       |-- utils/
+|       |-- app.js
+|       |-- server.js
+|   |-- tests/
+|
+|-- .gitignore
+|-- README.md
+|-- .env.example
+
+You may improve this structure if there is a clear architectural reason.
+
+Do not put the entire application into one giant component or one backend file.
+
+==================================================
+14. README AND DOCUMENTATION
+==================================================
+
+Generate a professional README containing:
+
+- Project title
+- Problem statement
+- Proposed solution
+- Key features
+- Technology stack
+- Architecture overview
+- Project folder structure
+- Database models
+- API documentation
+- Graph direction explanation
+- Failure simulation algorithm
+- Risk formula and its limitations
+- Installation instructions
+- Environment variables
+- How to run frontend and backend
+- How to seed demonstration data
+- How to run tests
+- Screenshots section
+- Known limitations
+- Future improvements
+
+Include a dedicated section:
+
+AI-ASSISTED DEVELOPMENT — CODE0
+
+Leave this section ready for actual development notes.
+
+Do not invent Code0 prompts, activities, or results. I will document the real Code0 usage after using the extension.
+
+==================================================
+15. IMPLEMENTATION APPROACH
+==================================================
+
+Build the project in phases.
+
+PHASE 1 — FOUNDATION
+- Set up React/Vite frontend.
+- Set up Express backend.
+- Configure MongoDB connection.
+- Create modular folders.
+- Configure environment variables.
+- Confirm frontend and backend can communicate.
+
+PHASE 2 — DATA AND AUTHENTICATION
+- Create Mongoose schemas.
+- Implement registration and login.
+- Implement authentication middleware.
+- Implement organization-level data isolation.
+- Test database persistence.
+
+PHASE 3 — CORE FUNCTIONALITY
+- Component CRUD.
+- Dependency CRUD.
+- Backend graph engine.
+- Cycle detection.
+- Failure simulation.
+- Risk engine.
+- Single point of failure analysis.
+- Mitigation management.
+
+PHASE 4 — FRONTEND
+- Authentication pages.
+- Application layout.
+- Overview dashboard.
+- Component inventory.
+- Dependency management.
+- Interactive dependency graph.
+- Failure simulation interface.
+- Risk analysis.
+- Mitigation management.
+- Simulation history.
+- Reports.
+- Settings.
+
+PHASE 5 — INTEGRATION AND QUALITY
+- Connect all pages to real APIs.
+- Add validation and error handling.
+- Test important user journeys.
+- Fix frontend/backend integration issues.
+- Verify persistence after page refresh.
+- Verify authorization.
+- Test responsive layouts.
+
+PHASE 6 — SUBMISSION
+- Create sample demonstration data.
+- Prepare screenshots.
+- Complete README.
+- Verify setup from a clean installation.
+- Prepare GitHub repository.
+- Prepare deployment if time permits.
+
+==================================================
+16. DEVELOPMENT RULES
+==================================================
+
+Follow these rules throughout implementation:
+
+1. Build working features, not visual placeholders.
+2. Use real API calls and MongoDB persistence.
+3. Keep frontend, backend and business logic separate.
+4. Use reusable React components.
+5. Keep API endpoints and database schemas consistent.
+6. Explain complex algorithms through comments.
+7. Use maintainable naming conventions.
+8. Avoid unnecessary abstractions.
+9. Do not add features that are outside the agreed MVP.
+10. Do not claim an integration, test, or deployment works without verifying it.
+11. Do not expose API secrets.
+12. Do not silently substitute another technology for the MERN stack.
+13. Do not leave core buttons or forms nonfunctional.
+14. Make the application runnable locally.
+15. Provide exact terminal commands for installation and execution.
+
+==================================================
+17. FINAL EXPECTED RESULT
+==================================================
+
+Deliver a complete working Dependency Radar application with:
+
+- React frontend
+- Node.js and Express backend
+- MongoDB persistence
+- Authentication
+- Organization workspaces
+- Component inventory
+- Dependency management
+- Interactive dependency graph
+- Backend BFS failure simulation
+- Risk scoring
+- Single point of failure detection
+- Mitigation task management
+- Simulation history
+- Reports and CSV export
+- Validation and error handling
+- Tests for core algorithms and APIs
+- Professional responsive UI
+- Complete README
+- .env.example
+- Seed script
+
+FIRST ACTION:
+
+Do not try to generate everything in one uncontrolled step.
+
+Start by:
+1. Confirming the proposed architecture.
+2. Creating the complete project folder structure.
+3. Setting up the React/Vite frontend.
+4. Setting up the Express backend.
+5. Configuring MongoDB using environment variables.
+6. Creating a working health-check endpoint.
+7. Confirming the frontend can successfully communicate with the backend.
+
+Then continue phase by phase.
+
+After each phase:
+- List files created or modified.
+- Explain what has been implemented.
+- Give exact commands to run.
+- Identify anything that still needs configuration.
+- Run or provide the appropriate verification steps.
+- Wait for my confirmation before moving to the next phase.
+
+I am a beginner developer, so explain important implementation decisions clearly. Do not hide complexity behind generated code that I cannot understand or verify.
