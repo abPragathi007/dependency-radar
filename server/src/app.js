@@ -20,16 +20,13 @@ export function createApp() {
     })
   );
 
-  // Strict origin allowlist when cross-origin requests occur; never use wildcard with credentials
+  // Same-origin requests do not need CORS headers; cross-origin access must be allowlisted.
   const allowedOrigins = new Set(env.corsOrigins);
   app.use(
     cors({
       credentials: true,
       origin(origin, callback) {
-        if (!origin) return callback(null, true);
-        if (allowedOrigins.size === 0 || allowedOrigins.has(origin)) {
-          return callback(null, true);
-        }
+        if (origin && allowedOrigins.has(origin)) return callback(null, true);
         return callback(null, false);
       },
     })
